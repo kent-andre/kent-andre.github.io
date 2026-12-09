@@ -1228,3 +1228,9 @@ svg {
 
   .case-inner { padding: var(--space-8) var(--space-4) var(--space-6); }
 }
+
+/* Tugon screenshot is wider than the card, so show all of it */
+.project-shot img[src$="tugon.png"] {
+  object-fit: contain;
+  background: #0c1a1e;
+}
