@@ -1,0 +1,42 @@
+/* Tugon design tokens, shared by every page: public site, Check Status, login and register,
+   and the resident portal. Scale values follow the Design rules in CLAUDE.md.
+   Colors stay in each area's own stylesheet, but the light themes use the same values:
+   page #E7EBE7, surfaces #FFFFFF, text #131718, muted #575D5E, accent #00757E. */
+:root {
+    /* Spacing scale: 4, 8, 16, 24, 32, 48, 64, 96, 128 */
+    --space-1: 4px;  --space-2: 8px;  --space-3: 16px; --space-4: 24px; --space-5: 32px;
+    --space-6: 48px; --space-7: 64px; --space-8: 96px; --space-9: 128px;
+
+    /* Type: three heading sizes, two body sizes */
+    --fs-display: clamp(2.5rem, 5vw, 4rem);
+    --fs-h2: clamp(1.75rem, 3vw, 2.25rem);
+    --fs-h3: 1.25rem;
+    --fs-base: 1.125rem;
+    --fs-small: .9375rem;
+
+    /* Motion: transform and opacity only, 200-400ms, one curve */
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --dur: 300ms;
+
+    --content-max: 1200px;
+    --measure: 65ch;
+
+    /* Section padding: 128px on desktop, 80px on phones */
+    --section-pad: var(--space-9);
+}
+@media (max-width: 767.98px) {
+    :root { --section-pad: 80px; }
+}
+
+/* Skeleton: a quiet block standing in for content that is still loading.
+   It takes the surrounding text color, so it fits both themes. No shimmer loop
+   (Design rules); it fades in after 200ms so a quick answer never flashes it. */
+.skel {
+    display: block; height: .9em; border-radius: var(--space-1);
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    animation: skel-in var(--dur) var(--ease) 200ms both;
+}
+@keyframes skel-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .skel { animation: none; }
+}

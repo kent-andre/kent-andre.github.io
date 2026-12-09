@@ -1,0 +1,138 @@
+@php
+  // [section id, heading, color, icon, [[question, answer HTML], ...]]
+  // Answers are HTML (printed with {!! !!}); links go in as :url so translations keep them.
+  $faq = [
+    ['account', __('Account and registration'), 'blue', 'ti-user-check', [
+      [__('How long does account approval take?'),
+       __('Most new accounts are reviewed within 1 to 2 working days. You can log in once a barangay official has checked your ID and address.')],
+      [__('I forgot my password. What do I do?'),
+       __('On the login page, choose <a href=":url">Forgot password</a> and enter the email you registered with. We will send you a link to set a new one.', ['url' => e(url('/forgot-password'))])],
+    ]],
+    ['concerns', __('Concerns and reports'), 'blue', 'ti-file-alert', [
+      [__('This is an emergency. Should I use this site?'),
+       __('No. If anyone is in danger, call <a href="tel:911"><strong>911</strong></a> first. A report here notifies barangay officials, but it is not an emergency response. The <a href=":url">Emergency hotlines</a> page lists local numbers.', ['url' => e(url('/emergency-hotlines'))])],
+      [__('If I tick "Hide my name", can officials still see who I am?'),
+       __('No. Officials see the report as anonymous, and it is not linked to your account. Because of that it will not appear in My reports, so keep the tracking code and follow it on Check Status.')],
+      [__('Can other residents see my concerns or requests?'),
+       __('No. Only you and barangay officials can see your reports. The public transparency figures on the <a href=":url">About page</a> only show barangay-wide totals, never individual reports.', ['url' => e(url('/about#transparency'))])],
+    ]],
+    ['disputes', __('Disputes and blotter'), 'blue', 'ti-scale', [
+      [__('What is a blotter?'),
+       __('A blotter is the official record of an incident or complaint that the barangay keeps. It notes what happened, when, and who was involved, and it can be used later as proof, for example in mediation or in court.')],
+      [__('What is the difference between a concern and a blotter entry?'),
+       __("A concern is for issues that need the barangay's attention, such as a broken streetlight, illegal dumping or noise. A blotter entry is a formal record of an incident or dispute involving a specific person. You start with a concern. If it needs a blotter, officials will ask you to come to the barangay hall to give a statement and sign it.")],
+      [__('What are the Lupon and Katarungang Pambarangay?'),
+       __("Katarungang Pambarangay is the barangay's way of settling disputes between neighbors before they go to court. The Lupon Tagapamayapa is the group of residents who mediate: they help both sides reach an agreement. For many disputes this step is required before a case can be filed in court.")],
+    ]],
+    ['documents', __('Documents'), 'blue', 'ti-file-certificate', [
+      [__('What is a Certificate of Indigency?'),
+       __('It is a barangay certificate that says your household has a low income. Offices and hospitals ask for it when you apply for financial, medical or burial aid, or for a scholarship.')],
+      [__('How long does a document request take?'),
+       __('Most documents, like the barangay clearance and certificate of residency, are ready in 1 to 3 working days. A certificate of indigency can take longer because it may need a follow-up assessment.')],
+      [__('Do I have to pick up the document in person?'),
+       __('Yes. Barangay documents need an original signature and the official seal, so they are released at the Barangay Alejal hall. My reports will show when yours is ready.')],
+    ]],
+  ];
+@endphp
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+  @include('partials.resident-head', ['title' => __('Help & FAQ')])
+  <style>
+    .faq-search { position: relative; margin-bottom: 8px; }
+    .faq-search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; }
+    .faq-search input { padding-left: 38px; }
+    .qa { border-top: 1px solid var(--line); }
+    .qa:first-of-type { border-top: 0; }
+    .qa summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 15px 20px; font-size: 15px; font-weight: 600;
+    }
+    .qa summary::-webkit-details-marker { display: none; }
+    .qa summary:hover { background: var(--surface-2); }
+    .qa summary i { color: var(--muted); transition: transform .18s ease-out; flex-shrink: 0; }
+    .qa[open] summary i { transform: rotate(45deg); }
+    .qa .a { padding: 0 20px 16px; color: var(--ink-2); font-size: 15px; max-width: 68ch; }
+    .faq-section { scroll-margin-top: 80px; margin-top: 28px; }
+    .faq-search { margin-bottom: 0; }
+    .faq-h { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); }
+    .faq-h .glyph { width: 30px; height: 30px; font-size: 16px; border-radius: 8px; }
+    @media (max-width: 767.98px) { .qa summary { padding: 14px 16px; } .qa .a { padding: 0 16px 14px; } }
+  </style>
+</head>
+<body>
+  @include('partials.resident-sidebar')
+
+  <main class="main">
+    <div class="page page-narrow">
+      <header class="page-head">
+        <div>
+          <h1>{{ __('Help & FAQ') }}</h1>
+          <p class="lead">{{ __('Answers to common questions about Tugon and barangay services.') }}</p>
+        </div>
+      </header>
+
+      <div class="faq-search">
+        <i class="ti ti-search"></i>
+        <input type="search" class="form-control" id="faqSearch" placeholder="{{ __('Search questions') }}" aria-label="{{ __('Search questions') }}">
+      </div>
+
+      @foreach ($faq as [$id, $heading, $color, $icon, $items])
+        <section id="{{ $id }}" class="faq-section">
+          <h2 class="section-h faq-h"><span class="glyph c-{{ $color }}"><i class="ti {{ $icon }}"></i></span>{{ $heading }}</h2>
+          <div class="panel">
+            @foreach ($items as [$q, $a])
+              <details class="qa">
+                <summary>{{ $q }}<i class="ti ti-plus"></i></summary>
+                <div class="a">{!! $a !!}</div>
+              </details>
+            @endforeach
+          </div>
+        </section>
+      @endforeach
+
+      <div id="noMatch" class="panel empty mt-4 d-none"><strong>{{ __('No matching questions') }}</strong>{{ __('Try another word, or call the barangay office.') }}</div>
+
+      <div class="panel panel-pad mt-4 d-flex gap-3 align-items-start">
+        <span class="glyph"><i class="ti ti-building-community"></i></span>
+        <div>
+          <div class="row-title">{{ __('Still need help?') }}</div>
+          {{-- Office phone comes from BARANGAY_PHONE; without it, no number is shown (never a made-up one) --}}
+          @php $faqPhone = config('pabarang.office_phone'); @endphp
+          <div class="row-meta">
+            {{ __('Visit the Barangay Alejal hall on weekdays, 8 AM to 5 PM.') }}
+            @if ($faqPhone){{ __('Or call :phone.', ['phone' => $faqPhone]) }}@endif
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+  <script>
+    (function () {
+      // A link like /faq#disputes opens that section's first question
+      var target = location.hash && document.querySelector(location.hash + ' details');
+      if (target) target.open = true;
+
+      var input = document.getElementById('faqSearch');
+      input.addEventListener('input', function () {
+        var q = this.value.trim().toLowerCase();
+        var any = false;
+        document.querySelectorAll('.faq-section').forEach(function (sec) {
+          var shown = 0;
+          sec.querySelectorAll('.qa').forEach(function (qa) {
+            var match = !q || qa.textContent.toLowerCase().indexOf(q) !== -1;
+            qa.classList.toggle('d-none', !match);
+            if (q) qa.open = match;
+            if (match) shown++;
+          });
+          sec.classList.toggle('d-none', shown === 0);
+          if (shown) any = true;
+        });
+        document.getElementById('noMatch').classList.toggle('d-none', any);
+      });
+    })();
+  </script>
+</body>
+</html>
