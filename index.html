@@ -190,33 +190,150 @@
     </div>
   </section>
 
-  <!-- ABOUT / PROCESS / QUOTE -->
-  <section id="about" class="section section--band">
+  <!-- ABOUT ME -->
+  <section id="about" class="section profile">
+    <div class="wrap">
+
+      <div class="profile-grid">
+        <div class="profile-photo" data-reveal>
+          <div class="profile-photo-frame" data-tilt>
+            <img src="images/profile.jpg" alt="Kent Andre Aguilar in a black suit" loading="lazy">
+            <span class="profile-tag">
+              <span class="dot" aria-hidden="true"></span>
+              Davao del Norte, PH
+            </span>
+          </div>
+          <svg class="profile-badge" viewBox="0 0 120 120" aria-hidden="true" data-spin>
+            <defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+            <text><textPath href="#badge-circle">BSIT · DNSC · WEB DEVELOPER · </textPath></text>
+          </svg>
+        </div>
+
+        <div class="profile-text">
+          <p class="eyebrow" data-reveal>(02) About me</p>
+          <p class="statement" data-words>
+            I'm Kent, an IT student from Davao del Norte who likes turning ideas into systems that real people can use.
+          </p>
+          <p class="profile-bio muted" data-reveal>
+            I get curious about a lot of things: technology, fitness, school, and random topics that catch my interest.
+            I like challenging myself to learn new skills and step out of my comfort zone. For me, growth comes from
+            staying consistent and not being afraid to make mistakes along the way.
+          </p>
+
+          <dl class="facts" data-reveal style="--d:80ms">
+            <div>
+              <dt>Based in</dt>
+              <dd>Davao del Norte, Philippines</dd>
+            </div>
+            <div>
+              <dt>Studying</dt>
+              <dd>BS Information Technology, DNSC</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Web systems &amp; databases</dd>
+            </div>
+            <div>
+              <dt>Currently</dt>
+              <dd>Building Tugon, my capstone</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline-head" data-reveal>
+        <h2>My timeline</h2>
+        <p class="muted">From high school to my first real system.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></li>
+
+        <li class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-card">
+            <figure class="tl-photo">
+              <img src="images/cnhs.jpg" alt="Gate of Carmen National High School" loading="lazy">
+            </figure>
+            <div class="tl-body">
+              <p class="tl-year">2020</p>
+              <h3>Senior High School, STEM</h3>
+              <p class="tl-place">Carmen National High School</p>
+              <p class="muted small">Where I built my base in science, math and technology.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-card">
+            <figure class="tl-photo">
+              <img src="images/dnsc.jpg" alt="Davao del Norte State College building" loading="lazy">
+            </figure>
+            <div class="tl-body">
+              <p class="tl-year">2025</p>
+              <h3>Started BS Information Technology</h3>
+              <p class="tl-place">Davao del Norte State College</p>
+              <p class="muted small">Focused on web development, databases and system design.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-card">
+            <figure class="tl-photo">
+              <img src="images/project2.png" alt="Clinic Management System login screen" loading="lazy">
+            </figure>
+            <div class="tl-body">
+              <p class="tl-year">2026</p>
+              <h3>First projects on GitHub</h3>
+              <p class="tl-place">Clinic Management System &amp; Food Restaurant Website</p>
+              <p class="muted small">Put my first Java desktop app and my first website online.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-card">
+            <figure class="tl-photo">
+              <!-- Swap for <img src="images/tugon.jpg" alt="Tugon System"> later -->
+              <div class="tugon-art"><span>Tugon</span></div>
+            </figure>
+            <div class="tl-body">
+              <p class="tl-year">2026</p>
+              <h3>Tugon, my capstone</h3>
+              <p class="tl-place">Barangay Alejal, Carmen</p>
+              <p class="muted small">My biggest build yet: a full web system for a real barangay, made with Laravel and MySQL.</p>
+            </div>
+          </div>
+        </li>
+
+        <li class="tl-item tl-item--now" data-reveal>
+          <span class="tl-dot tl-dot--live" aria-hidden="true"></span>
+          <div class="tl-card">
+            <div class="tl-body">
+              <p class="tl-year">Now</p>
+              <h3>Still learning</h3>
+              <p class="muted small">Getting better at Laravel, databases and design, one project at a time.</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+    </div>
+  </section>
+
+  <!-- SKILLS / PROCESS / QUOTE -->
+  <section id="skills" class="section section--band">
     <div class="wrap band">
 
       <div class="band-col" data-reveal>
-        <p class="eyebrow">(02) About</p>
-        <h2>Education &amp; skills</h2>
+        <h2>Skills</h2>
 
-        <h3 class="label">Education</h3>
-        <ul class="edu">
-          <li>
-            <div>
-              <p class="edu-title">BS Information Technology</p>
-              <p class="muted small">Davao del Norte State College</p>
-            </div>
-            <span class="edu-year">2025 – Now</span>
-          </li>
-          <li>
-            <div>
-              <p class="edu-title">Senior High School, STEM</p>
-              <p class="muted small">Carmen National High School</p>
-            </div>
-            <span class="edu-year">2020 – 2025</span>
-          </li>
-        </ul>
-
-        <h3 class="label">Skills</h3>
+        <h3 class="label">Languages &amp; tools</h3>
         <ul class="chips">
           <li>HTML5</li>
           <li>CSS3</li>

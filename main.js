@@ -13,9 +13,25 @@
   const hero = $('.hero');
   const marqueeRows = $$('[data-marquee]');
   const marquee = $('.marquee');
-  const steps = $$('.step');
-  const stepsList = $('.steps');
-  const stepsFill = $('.steps-fill');
+  const badge = $('[data-spin]');
+
+  /* line that fills as you scroll + items that light up when the line reaches them */
+  const tracks = [
+    { list: $('.steps'), fill: $('.steps-fill'), items: $$('.step'), offset: 24 },
+    { list: $('.timeline'), fill: $('.timeline-fill'), items: $$('.tl-item'), offset: 32 },
+  ].filter((t) => t.list);
+
+  /* statement: wrap each word so it can light up */
+  const statement = $('[data-words]');
+  let words = [];
+  if (statement) {
+    const accent = ['Kent,', 'systems'];
+    statement.innerHTML = statement.textContent.trim().split(/\s+/)
+      .map((w) => `<span class="w${accent.includes(w) ? ' w--red' : ''}">${w}</span>`)
+      .join(' ');
+    words = $$('.w', statement);
+    if (reduceMotion) words.forEach((w) => w.classList.add('is-lit'));
+  }
 
   let ticking = false;
 
@@ -42,14 +58,26 @@
       }
     }
 
-    if (stepsList) {
-      const rect = stepsList.getBoundingClientRect();
-      const line = vh * 0.6;
-      const fill = Math.min(1, Math.max(0, (line - rect.top) / rect.height));
-      stepsFill.style.setProperty('--fill', fill.toFixed(3));
-      steps.forEach((step) => {
-        step.classList.toggle('is-active', step.getBoundingClientRect().top + 24 < line);
+    const line = vh * 0.6;
+    tracks.forEach(({ list, fill, items, offset }) => {
+      const rect = list.getBoundingClientRect();
+      if (rect.bottom < -vh || rect.top > vh * 2) return;
+      const amount = Math.min(1, Math.max(0, (line - rect.top) / rect.height));
+      fill.style.setProperty('--fill', amount.toFixed(3));
+      items.forEach((item) => {
+        item.classList.toggle('is-active', item.getBoundingClientRect().top + offset < line);
       });
+    });
+
+    if (words.length && !reduceMotion) {
+      const rect = statement.getBoundingClientRect();
+      const amount = (vh * 0.85 - rect.top) / (vh * 0.45);
+      const lit = Math.round(Math.min(1, Math.max(0, amount)) * words.length);
+      words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
+    }
+
+    if (badge && !reduceMotion) {
+      badge.style.transform = `rotate(${y * 0.12}deg)`;
     }
 
     ticking = false;
@@ -126,6 +154,20 @@
         btn.style.transform = `translate(${x}px, ${y}px)`;
       });
       btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Profile photo tilts toward the cursor ---------- */
+  if (finePointer && !reduceMotion) {
+    $$('[data-tilt]').forEach((el) => {
+      const area = el.parentElement;
+      area.addEventListener('pointermove', (e) => {
+        const r = area.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${y * -10}deg)`;
+      });
+      area.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
 
