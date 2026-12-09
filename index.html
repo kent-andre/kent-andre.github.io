@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kent Andre Aguilar — Portfolio</title>
   <meta name="description" content="Kent Andre Aguilar, BSIT student at Davao del Norte State College. Web systems built with Laravel, PHP, Java and MySQL.">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#7d1510">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Chinese fonts load only the characters this page uses (text= subset), so they stay tiny -->
+  <link id="cjk-font" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700&display=swap&text=%E8%82%AF%E7%89%B9%E4%B9%8B%E5%8D%B0%E7%9B%AE%E5%BD%95%E4%BD%9C%E5%93%81%E5%85%B3%E4%BA%8E%E6%88%91%E6%8A%80%E8%89%BA%E8%81%94%E7%B3%BB%E7%A6%8F%E5%96%9C%E5%AE%89%E5%8C%A0%E5%BF%83%E4%BB%A3%E7%A0%81%E9%9B%86%E6%8B%9B%E8%BF%9B%E8%B4%A2%E5%AE%9D%E6%9F%A5%E7%9C%8B%E8%BE%BE%E6%B2%83%E5%8C%97%E9%83%A8%E5%B7%9E%E7%AB%8B%E5%AD%A6%E9%99%A2%E4%BF%A1%E6%81%AF%E6%9C%AF%E4%B8%89%E5%85%AB%E4%B8%80%E7%A4%BE%E5%8C%BA%E7%BB%9F%E8%A1%8C%E4%B8%AD%E5%A3%B9%E8%AF%8A%E6%89%80%E8%B4%B0%E7%BE%8E%E9%A3%9F%E7%BD%91%E7%AB%99%E5%8F%81%E5%8E%86%E7%A8%8B%E4%BA%8C%E3%80%87%E4%BA%94%E5%85%AD%E4%BB%8A%E6%B5%81%E8%82%86%E4%BC%8D%E6%97%A0%E6%AD%A2%E5%A2%83%E5%AF%84%E5%AE%8C%E4%B9%90%E5%A5%BD" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -17,451 +19,563 @@
 </head>
 <body>
 
-<div class="progress" aria-hidden="true"></div>
+<!-- ============ Shared drawings (sticker set) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-lantern" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#e0483a"/>
+      <stop offset=".65" stop-color="#b3241c"/>
+      <stop offset="1" stop-color="#7d1510"/>
+    </radialGradient>
+    <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6c27a"/>
+      <stop offset="1" stop-color="#9c6a26"/>
+    </linearGradient>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a href="#top" class="brand">
-      <span class="brand-mark">K</span>
-      <span class="brand-text">
-        <span class="brand-name">Kent Andre</span>
-        <span class="brand-role">BSIT student · Web developer</span>
-      </span>
-    </a>
+    <!-- auspicious cloud (xiangyun) -->
+    <symbol id="cloud" viewBox="0 0 120 60">
+      <path d="M8 46c-6 0-8-8-2-11 2-8 12-10 17-5 3-11 17-14 24-6 6-10 22-10 28 0 8-4 18 1 18 9 9 0 14 7 11 13z" fill="currentColor" opacity=".18"/>
+      <path d="M8 46h104M23 30c2-6 10-7 13-2 3 4-2 9-6 6M47 24c3-8 15-9 19-2 3 6-3 12-9 9-4-2-3-7 1-7M75 24c6-3 14 1 13 8-1 5-8 6-10 2M101 33c5 0 9 5 6 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
 
-    <nav class="nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <!-- plum blossom -->
+    <symbol id="blossom" viewBox="-12 -12 24 24">
+      <g fill="#d8434e">
+        <circle cx="0" cy="-6" r="5"/><circle cx="5.7" cy="-1.9" r="5"/><circle cx="3.5" cy="4.9" r="5"/>
+        <circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/>
+      </g>
+      <circle r="2.6" fill="#f6d27a"/>
+    </symbol>
 
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-      <span class="sr-only">Menu</span>
-      <span class="menu-line"></span>
-      <span class="menu-line"></span>
-    </button>
-  </div>
-</header>
+    <!-- single petal -->
+    <symbol id="petal" viewBox="0 0 20 20">
+      <path d="M10 1C15 5 17 11 10 19 3 11 5 5 10 1z" fill="#e2626b"/>
+      <path d="M10 4v12" stroke="#b8323c" stroke-width="1" opacity=".5"/>
+    </symbol>
 
-<div class="menu" id="menu" hidden>
-  <nav class="menu-links" aria-label="Mobile">
-    <a href="#work" style="--i:0"><small>01</small>Work</a>
-    <a href="#about" style="--i:1"><small>02</small>About</a>
-    <a href="#process" style="--i:2"><small>03</small>Process</a>
-    <a href="#contact" style="--i:3"><small>04</small>Contact</a>
-  </nav>
-  <p class="menu-foot muted small">aguilar.kentandre@dnsc.edu.ph</p>
+    <!-- pagoda tier (for the ink skyline) -->
+    <symbol id="tier" viewBox="0 0 100 50">
+      <path d="M2 22Q22 20 32 8h36q10 12 30 14-20 4-48 4T2 22z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M22 26v22M78 26v22M22 48h56M36 30h8v14h-8zM56 30h8v14h-8z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+
+    <!-- koi -->
+    <symbol id="koi" viewBox="-30 -12 64 24">
+      <path class="koi-tail" d="M-20 0C-24-4-28-9-30-10-28-4-28 4-30 10-28 9-24 4-20 0z" fill="#e8743b"/>
+      <path d="M-4-5l-6-6 2 7zM-4 5l-6 6 2-7z" fill="#f0e6d6"/>
+      <path d="M30 0C27-8 8-9-6-5-14-3-19-2-22 0-19 2-14 3-6 5 8 9 27 8 30 0z" fill="#fbf3e4"/>
+      <path d="M22-5c-6 2-8 6-4 9 4 1 9-1 11-4-2-3-4-4-7-5zM4-7c-5 3-6 8-1 10 4 1 8-3 7-7-2-2-4-3-6-3zM-12-3c-3 2-2 5 2 5 2-1 2-4-2-5z" fill="#d94a2b"/>
+      <circle cx="25" cy="-2.5" r="1.2" fill="#2b1d14"/>
+    </symbol>
+
+    <!-- lantern -->
+    <symbol id="lantern" viewBox="0 0 100 190">
+      <path d="M50 0v22" stroke="#5a2e1a" stroke-width="2"/>
+      <rect x="32" y="20" width="36" height="10" rx="2" fill="url(#g-gold)"/>
+      <ellipse cx="50" cy="76" rx="44" ry="48" fill="url(#g-lantern)"/>
+      <g fill="none" stroke="#7d1510" stroke-width="1.6" opacity=".8">
+        <ellipse cx="50" cy="76" rx="30" ry="48"/><ellipse cx="50" cy="76" rx="14" ry="48"/>
+      </g>
+      <rect x="32" y="122" width="36" height="10" rx="2" fill="url(#g-gold)"/>
+      <path d="M50 132v8" stroke="#e6c27a" stroke-width="2"/>
+      <circle cx="50" cy="143" r="4" fill="#e6c27a"/>
+      <path d="M44 147h12l3 40H41z" fill="#b3241c"/>
+      <path d="M46 150v36M50 150v37M54 150v36" stroke="#7d1510" stroke-width="1"/>
+    </symbol>
+
+    <!-- name seal: 肯特之印 -->
+    <symbol id="seal" viewBox="0 0 80 80">
+      <rect x="3" y="3" width="74" height="74" rx="6" fill="#a3201b"/>
+      <rect x="9" y="9" width="62" height="62" rx="3" fill="none" stroke="#f3e3c3" stroke-width="2.5"/>
+      <g font-family="'Ma Shan Zheng', serif" font-size="28" fill="#f3e3c3" text-anchor="middle">
+        <text x="57" y="36">肯</text><text x="57" y="66">特</text>
+        <text x="24" y="36">之</text><text x="24" y="66">印</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ Background: ink skyline, sun, clouds, crane ============ -->
+<div class="sky" aria-hidden="true">
+  <span class="sun"></span>
+
+  <svg class="skyline skyline--left" viewBox="0 0 260 520">
+    <g color="#5b4636">
+      <path d="M130 40v-30M126 30h8" stroke="currentColor" stroke-width="2"/>
+      <use href="#tier" x="80" y="40" width="100" height="50"/>
+      <use href="#tier" x="70" y="88" width="120" height="58"/>
+      <use href="#tier" x="58" y="144" width="144" height="68"/>
+      <use href="#tier" x="44" y="210" width="172" height="80"/>
+      <use href="#tier" x="30" y="288" width="200" height="94"/>
+      <path d="M20 382h220v12H20zM0 430h260" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M0 520V440l40-20 40 20v80M100 520v-60h60v60M180 520v-90l40-24 40 24v90" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </g>
+  </svg>
+
+  <svg class="skyline skyline--right" viewBox="0 0 260 520">
+    <g color="#5b4636" fill="none" stroke="currentColor">
+      <!-- old Shanghai clock tower -->
+      <path d="M150 60l20-40 20 40zM146 60h48v120h-48zM140 180h60v340h-60z" stroke-width="2"/>
+      <circle cx="170" cy="110" r="16" stroke-width="2"/><path d="M170 110v-10M170 110l7 5" stroke-width="2"/>
+      <path d="M150 210h40M150 250h40M150 290h40M150 330h40M150 370h40M150 410h40M160 180v340M180 180v340" stroke-width="1.2"/>
+      <path d="M0 520V300h120v220M10 320h100M10 360h100M10 400h100M10 440h100M10 480h100M30 300v220M60 300v220M90 300v220" stroke-width="1.4"/>
+      <path d="M0 300l60-40 60 40M210 520V360h50" stroke-width="1.6"/>
+    </g>
+  </svg>
+
+  <svg class="cloud cloud--1" style="--x:4vw;--y:18vh;--s:180px;--d:0s"><use href="#cloud"/></svg>
+  <svg class="cloud cloud--2" style="--x:78vw;--y:8vh;--s:150px;--d:-3s"><use href="#cloud"/></svg>
+  <svg class="cloud cloud--3" style="--x:84vw;--y:62vh;--s:200px;--d:-6s"><use href="#cloud"/></svg>
+  <svg class="cloud cloud--4" style="--x:2vw;--y:74vh;--s:140px;--d:-9s"><use href="#cloud"/></svg>
+
+  <svg class="crane" viewBox="0 0 160 80">
+    <path d="M80 40C60 30 30 12 2 14c22 6 40 18 58 30zM80 40c20-12 46-30 76-30-20 8-40 22-54 34z" fill="#f6efe2" stroke="#2b1d14" stroke-width="1.5"/>
+    <path d="M58 44q22-6 44 0-8 10-22 10t-22-10z" fill="#f6efe2" stroke="#2b1d14" stroke-width="1.5"/>
+    <path d="M100 44q20-4 36-18" fill="none" stroke="#2b1d14" stroke-width="2"/>
+    <circle cx="137" cy="25" r="3" fill="#a3201b"/>
+    <path d="M139 25l10-2" stroke="#2b1d14" stroke-width="2"/>
+    <path d="M58 48L30 56" stroke="#2b1d14" stroke-width="2"/>
+    <path d="M2 14l12 2M156 10l-12 4" stroke="#2b1d14" stroke-width="3"/>
+  </svg>
 </div>
 
-<main id="top">
+<!-- falling plum petals are added here by main.js -->
+<div class="petals" aria-hidden="true"></div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
+<!-- opening: the scroll unrolls -->
+<div class="unroll" aria-hidden="true">
+  <div class="unroll-roller"></div>
+</div>
 
-    <p class="hero-word" aria-hidden="true">
-      <span style="--i:0">P</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">f</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">i</span><span style="--i:8">o</span>
-    </p>
+<!-- ============ Contents panel (right side, like the red menu card) ============ -->
+<nav class="contents" id="contents" aria-label="Main">
+  <p class="contents-title"><span class="cn">目录</span><span class="en">Contents</span></p>
+  <a href="#work"><span class="cn">作品</span><span class="en">Work</span></a>
+  <a href="#about"><span class="cn">关于我</span><span class="en">About</span></a>
+  <a href="#skills"><span class="cn">技艺</span><span class="en">Skills</span></a>
+  <a href="#contact"><span class="cn">联系</span><span class="en">Contact</span></a>
+  <span class="contents-progress" aria-hidden="true"><span></span></span>
+</nav>
 
-    <div class="wrap hero-grid">
+<button class="contents-btn" type="button" aria-expanded="false" aria-controls="contents">
+  <span class="cn" aria-hidden="true">目录</span>
+  <span class="sr-only">Open contents</span>
+</button>
+
+<!-- ============ The hanging scroll ============ -->
+<div class="scroll">
+  <div class="roller roller--top" aria-hidden="true"><span class="roller-cord"></span></div>
+
+  <main class="paper" id="top">
+
+    <!-- lanterns: tap one for a fortune -->
+    <div class="lanterns">
+      <button type="button" class="lantern lantern--l" data-fortune="0" aria-label="Light the 福 lantern">
+        <span class="lantern-swing"><span class="lantern-sway">
+          <svg viewBox="0 0 100 190"><use href="#lantern"/><circle class="lantern-glow" cx="50" cy="76" r="60" fill="url(#g-glow)"/><text x="50" y="90" text-anchor="middle">福</text></svg>
+        </span></span>
+      </button>
+      <button type="button" class="lantern lantern--l2" data-fortune="1" aria-label="Light the 喜 lantern">
+        <span class="lantern-swing"><span class="lantern-sway">
+          <svg viewBox="0 0 100 190"><use href="#lantern"/><circle class="lantern-glow" cx="50" cy="76" r="60" fill="url(#g-glow)"/><text x="50" y="90" text-anchor="middle">喜</text></svg>
+        </span></span>
+      </button>
+      <button type="button" class="lantern lantern--r" data-fortune="2" aria-label="Light the 安 lantern">
+        <span class="lantern-swing"><span class="lantern-sway">
+          <svg viewBox="0 0 100 190"><use href="#lantern"/><circle class="lantern-glow" cx="50" cy="76" r="60" fill="url(#g-glow)"/><text x="50" y="90" text-anchor="middle">安</text></svg>
+        </span></span>
+      </button>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <header class="masthead">
+      <div class="issue">
+        <span class="cn">匠心之作</span>
+        <span class="en">Vol. 01</span>
+      </div>
+      <p class="banner">
+        <span class="banner-cn">代码匠心 · 作品集</span>
+        <span class="banner-en">Code &amp; craft · a portfolio</span>
+      </p>
+    </header>
+
+    <section class="hero">
+      <div class="hero-art">
+        <div class="moongate" data-tilt>
+          <img src="images/profile.jpg" alt="Kent Andre Aguilar in a black suit" width="1448" height="1086">
+          <svg class="moongate-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="95" fill="none" stroke="#5a2e1a" stroke-width="8"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#b8873a" stroke-width="3" stroke-dasharray="6 4"/>
+            <circle cx="100" cy="100" r="83" fill="none" stroke="#5a2e1a" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <svg class="branch" viewBox="0 0 260 180" aria-hidden="true">
+          <path d="M0 30C50 40 80 30 120 60s60 70 120 80M90 46c10-20 30-30 50-30M150 96c20-6 40-24 50-46M60 36c-6 20 0 40 14 54" fill="none" stroke="#3b2418" stroke-width="5" stroke-linecap="round"/>
+          <use class="bloom" href="#blossom" x="104" y="34" width="24" height="24" style="--i:0"/>
+          <use class="bloom" href="#blossom" x="134" y="4" width="20" height="20" style="--i:1"/>
+          <use class="bloom" href="#blossom" x="172" y="82" width="26" height="26" style="--i:2"/>
+          <use class="bloom" href="#blossom" x="190" y="38" width="20" height="20" style="--i:3"/>
+          <use class="bloom" href="#blossom" x="226" y="124" width="24" height="24" style="--i:4"/>
+          <use class="bloom" href="#blossom" x="62" y="80" width="18" height="18" style="--i:5"/>
+          <use class="bloom" href="#blossom" x="40" y="22" width="22" height="22" style="--i:6"/>
+        </svg>
+
+        <button type="button" class="coin" aria-label="Flip the lucky coin">
+          <span class="coin-face coin-front">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="47" fill="url(#g-gold)" stroke="#7a5218" stroke-width="3"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#7a5218" stroke-width="1.5"/>
+              <rect x="40" y="40" width="20" height="20" fill="#efe2c4" stroke="#7a5218" stroke-width="2"/>
+              <g font-family="'Ma Shan Zheng', serif" font-size="17" fill="#4a2f0c" text-anchor="middle">
+                <text x="50" y="30">招</text><text x="50" y="82">进</text><text x="76" y="56">财</text><text x="24" y="56">宝</text>
+              </g>
+            </svg>
+          </span>
+          <span class="coin-face coin-back">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="47" fill="url(#g-gold)" stroke="#7a5218" stroke-width="3"/>
+              <rect x="40" y="40" width="20" height="20" fill="#efe2c4" stroke="#7a5218" stroke-width="2"/>
+              <g font-family="Playfair Display, serif" font-size="11" font-weight="800" fill="#4a2f0c" text-anchor="middle">
+                <text x="50" y="30">BUILD</text><text x="50" y="80">SHIP</text>
+              </g>
+            </svg>
+          </span>
+        </button>
+      </div>
+
       <div class="hero-text">
+        <p class="hero-calli" aria-hidden="true">
+          <span style="--i:0">作</span><span style="--i:1">品</span><span style="--i:2">集</span>
+        </p>
         <p class="hello">Hello, I'm</p>
-        <h1 class="hero-name">
-          <span class="line"><span>Kent Andre</span></span>
-          <span class="line"><span>Aguilar</span></span>
-        </h1>
+        <h1 class="hero-name">Kent Andre <em>Aguilar</em></h1>
         <p class="hero-role">BSIT student &amp; web developer</p>
         <p class="hero-intro">
           I build clean, working web systems and turn ideas into projects people can actually use.
           Right now that means Tugon, a barangay system I built with Laravel and MySQL.
         </p>
-        <a href="#work" class="btn" data-magnetic>
-          <span>View projects</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <div class="hero-photo">
-        <img src="images/profile.jpg" alt="Kent Andre Aguilar" width="1448" height="1086">
-      </div>
-
-      <ul class="hero-stats">
-        <li><strong data-count="3">03</strong><span>Projects<br>built</span></li>
-        <li><strong data-count="8">08</strong><span>Languages<br>&amp; tools</span></li>
-        <li><strong data-count="1">01</strong><span>Barangay<br>system</span></li>
-      </ul>
-    </div>
-
-    <a href="#work" class="scroll-cue" aria-label="Scroll to projects">
-      <span>Scroll</span>
-      <span class="scroll-cue-line" aria-hidden="true"></span>
-    </a>
-  </section>
-
-  <!-- MARQUEE (moves with scroll) -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-row" data-marquee="-1">
-      <span>Web systems</span><i>✦</i><span>Clean interfaces</span><i>✦</i><span>Real projects</span><i>✦</i><span>Web systems</span><i>✦</i><span>Clean interfaces</span><i>✦</i><span>Real projects</span><i>✦</i>
-    </div>
-    <div class="marquee-row marquee-row--outline" data-marquee="1">
-      <span>Plan</span><i>✦</i><span>Design</span><i>✦</i><span>Build</span><i>✦</i><span>Test</span><i>✦</i><span>Ship</span><i>✦</i><span>Plan</span><i>✦</i><span>Design</span><i>✦</i><span>Build</span><i>✦</i><span>Test</span><i>✦</i><span>Ship</span><i>✦</i>
-    </div>
-  </div>
-
-  <!-- PROJECTS -->
-  <section id="work" class="section">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">(01) Work</p>
-        <h2>Selected projects</h2>
-        <span class="rule" aria-hidden="true"></span>
-
-        <div class="filter" role="group" aria-label="Filter projects">
-          <span class="filter-pill" aria-hidden="true"></span>
-          <button type="button" class="is-active" data-filter="all" aria-pressed="true">All <sup>3</sup></button>
-          <button type="button" data-filter="web" aria-pressed="false">Web <sup>2</sup></button>
-          <button type="button" data-filter="desktop" aria-pressed="false">Desktop <sup>1</sup></button>
+        <div class="hero-actions">
+          <a href="#work" class="stamp-btn">
+            <span class="stamp-btn-cn" aria-hidden="true">查看</span>
+            <span>View projects</span>
+          </a>
+          <svg class="hero-seal" viewBox="0 0 80 80" aria-hidden="true"><use href="#seal"/></svg>
         </div>
       </div>
 
-      <div class="projects">
+      <p class="hero-vertical" aria-hidden="true">达沃北部州立学院 · 信息技术</p>
 
-        <a class="project" data-type="web" data-case="tugon" data-reveal style="--d:0ms"
-           href="https://github.com/kent-andre/kent-andre.github.io/tree/main/Tugon%20System" target="_blank" rel="noopener">
-          <div class="project-shot">
-            <img src="images/tugon.png" alt="Tugon System landing page" loading="lazy">
-            <span class="view-badge" aria-hidden="true">View</span>
-          </div>
-          <div class="project-meta">
-            <span class="project-num">01</span>
-            <div>
-              <h3>Tugon System</h3>
-              <p class="project-type">Web system · Laravel &amp; MySQL</p>
-            </div>
-            <svg class="project-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-          </div>
-          <p class="project-desc">
+      <ul class="stats">
+        <li><span class="stat-seal" aria-hidden="true">三</span><span><strong>3</strong> projects built</span></li>
+        <li><span class="stat-seal" aria-hidden="true">八</span><span><strong>8</strong> languages &amp; tools</span></li>
+        <li><span class="stat-seal" aria-hidden="true">一</span><span><strong>1</strong> barangay system</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== WORK ===== -->
+    <section id="work" class="section">
+      <h2 class="title" data-reveal>
+        <span class="title-cn">作品</span>
+        <span class="title-en">Selected projects</span>
+      </h2>
+
+      <a class="feature" data-case="tugon" data-reveal
+         href="https://github.com/kent-andre/kent-andre.github.io/tree/main/Tugon%20System" target="_blank" rel="noopener">
+        <span class="vtag" aria-hidden="true">社区系统</span>
+        <div class="feature-shot">
+          <img src="images/tugon.png" alt="Tugon System landing page" loading="lazy">
+          <span class="ribbon" aria-hidden="true"><b>2026</b>进行中<small>In progress</small></span>
+        </div>
+        <div class="feature-text">
+          <p class="num">壹 · 01</p>
+          <h3>Tugon System</h3>
+          <p class="type">Web system · Laravel &amp; MySQL</p>
+          <p class="desc">
             A barangay system for Barangay Alejal, Carmen. Residents report concerns and request documents online.
             Officials handle blotters, summons and announcements.
           </p>
-        </a>
-
-        <a class="project" data-type="desktop" data-case="clinic" data-reveal style="--d:80ms"
-           href="https://github.com/kent-andre/kent-andre.github.io/tree/main/Clinic_Management_System" target="_blank" rel="noopener">
-          <div class="project-shot">
-            <img src="images/project2.png" alt="Clinic Management System login screen" loading="lazy">
-            <span class="view-badge" aria-hidden="true">View</span>
-          </div>
-          <div class="project-meta">
-            <span class="project-num">02</span>
-            <div>
-              <h3>Clinic Management System</h3>
-              <p class="project-type">Desktop app · Java &amp; MySQL</p>
-            </div>
-            <svg class="project-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-          </div>
-          <p class="project-desc">
-            Patient registration, diagnosis and visit history for a clinic, with a staff login.
-          </p>
-        </a>
-
-        <a class="project" data-type="web" data-case="food" data-reveal style="--d:160ms"
-           href="https://github.com/kent-andre/kent-andre.github.io/tree/main/Food%20Restaurant%20Project" target="_blank" rel="noopener">
-          <div class="project-shot">
-            <img src="images/project1.jpg" alt="Payag ni Parekoy restaurant website" loading="lazy">
-            <span class="view-badge" aria-hidden="true">View</span>
-          </div>
-          <div class="project-meta">
-            <span class="project-num">03</span>
-            <div>
-              <h3>Food Restaurant Website</h3>
-              <p class="project-type">Website · HTML &amp; CSS</p>
-            </div>
-            <svg class="project-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-          </div>
-          <p class="project-desc">
-            Payag ni Parekoy Food Hauz: menu, promos and an order page for a local restaurant.
-          </p>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT ME -->
-  <section id="about" class="section profile">
-    <div class="wrap">
-
-      <div class="profile-grid">
-        <div class="profile-photo" data-reveal>
-          <div class="profile-photo-frame" data-tilt>
-            <img src="images/profile.jpg" alt="Kent Andre Aguilar in a black suit" loading="lazy">
-            <span class="profile-tag">
-              <span class="dot" aria-hidden="true"></span>
-              Davao del Norte, PH
-            </span>
-          </div>
-          <svg class="profile-badge" viewBox="0 0 120 120" aria-hidden="true" data-spin>
-            <defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
-            <text><textPath href="#badge-circle">BSIT · DNSC · WEB DEVELOPER · </textPath></text>
-          </svg>
+          <span class="stamp" aria-hidden="true"><b>查看</b>View</span>
         </div>
+      </a>
 
-        <div class="profile-text">
-          <p class="eyebrow" data-reveal>(02) About me</p>
-          <p class="statement" data-words>
-            I'm Kent, an IT student from Davao del Norte who likes turning ideas into systems that real people can use.
+      <div class="duo">
+        <a class="item" data-case="clinic" data-reveal
+           href="https://github.com/kent-andre/kent-andre.github.io/tree/main/Clinic_Management_System" target="_blank" rel="noopener">
+          <span class="vtag" aria-hidden="true">诊所系统</span>
+          <div class="item-shot"><img src="images/project2.png" alt="Clinic Management System login screen" loading="lazy"></div>
+          <p class="num">贰 · 02</p>
+          <h3>Clinic Management System</h3>
+          <p class="type">Desktop app · Java &amp; MySQL</p>
+          <p class="desc">Patient registration, diagnosis and visit history for a clinic, with a staff login.</p>
+          <span class="stamp" aria-hidden="true"><b>查看</b>View</span>
+        </a>
+
+        <a class="item" data-case="food" data-reveal style="--d:120ms"
+           href="https://github.com/kent-andre/kent-andre.github.io/tree/main/Food%20Restaurant%20Project" target="_blank" rel="noopener">
+          <span class="vtag" aria-hidden="true">美食网站</span>
+          <div class="item-shot"><img src="images/project1.jpg" alt="Payag ni Parekoy restaurant website" loading="lazy"></div>
+          <p class="num">叁 · 03</p>
+          <h3>Food Restaurant Website</h3>
+          <p class="type">Website · HTML &amp; CSS</p>
+          <p class="desc">Payag ni Parekoy Food Hauz: menu, promos and an order page for a local restaurant.</p>
+          <span class="stamp" aria-hidden="true"><b>查看</b>View</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <h2 class="title" data-reveal>
+        <span class="title-cn">关于我</span>
+        <span class="title-en">About me</span>
+      </h2>
+
+      <div class="about">
+        <figure class="mini-scroll" data-reveal>
+          <span class="mini-rod" aria-hidden="true"></span>
+          <img src="images/profile.jpg" alt="" loading="lazy">
+          <figcaption><span class="dot" aria-hidden="true"></span>Davao del Norte, PH</figcaption>
+          <span class="mini-rod" aria-hidden="true"></span>
+        </figure>
+
+        <div class="about-text">
+          <p class="statement" data-reveal>
+            I'm <em>Kent</em>, an IT student from Davao del Norte who likes turning ideas into systems that real people can use.
           </p>
-          <p class="profile-bio muted" data-reveal>
+          <p class="muted" data-reveal>
             I get curious about a lot of things: technology, fitness, school, and random topics that catch my interest.
             I like challenging myself to learn new skills and step out of my comfort zone. For me, growth comes from
             staying consistent and not being afraid to make mistakes along the way.
           </p>
-
-          <dl class="facts" data-reveal style="--d:80ms">
-            <div>
-              <dt>Based in</dt>
-              <dd>Davao del Norte, Philippines</dd>
-            </div>
-            <div>
-              <dt>Studying</dt>
-              <dd>BS Information Technology, DNSC</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Web systems &amp; databases</dd>
-            </div>
-            <div>
-              <dt>Currently</dt>
-              <dd>Building Tugon</dd>
-            </div>
+          <dl class="ledger" data-reveal>
+            <div><dt>Based in</dt><dd>Davao del Norte, Philippines</dd></div>
+            <div><dt>Studying</dt><dd>BS Information Technology, DNSC</dd></div>
+            <div><dt>Focus</dt><dd>Web systems &amp; databases</dd></div>
+            <div><dt>Currently</dt><dd>Building Tugon</dd></div>
           </dl>
         </div>
       </div>
 
-      <!-- TIMELINE -->
-      <div class="timeline-head" data-reveal>
-        <h2>My timeline</h2>
-        <p class="muted">From high school to my first real system.</p>
-      </div>
+      <h3 class="subtitle" data-reveal><span class="cn" aria-hidden="true">历程</span> My timeline</h3>
+      <p class="muted center" data-reveal>From high school to my first real system.</p>
 
       <ol class="timeline">
-        <li class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></li>
+        <li class="timeline-cord" aria-hidden="true"><span></span></li>
 
-        <li class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <figure class="tl-photo">
-              <img src="images/cnhs.jpg" alt="Gate of Carmen National High School" loading="lazy">
-            </figure>
-            <div class="tl-body">
-              <p class="tl-year">2020</p>
-              <h3>Senior High School, STEM</h3>
+        <li class="tl" data-reveal>
+          <p class="tl-year"><span class="cn" aria-hidden="true">二〇二〇</span><span>2020</span></p>
+          <span class="tl-knot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <img src="images/cnhs.jpg" alt="Gate of Carmen National High School" loading="lazy">
+            <div>
+              <h4>Senior High School, STEM</h4>
               <p class="tl-place">Carmen National High School</p>
               <p class="muted small">Where I built my base in science, math and technology.</p>
             </div>
           </div>
         </li>
 
-        <li class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <figure class="tl-photo">
-              <img src="images/dnsc.jpg" alt="Davao del Norte State College building" loading="lazy">
-            </figure>
-            <div class="tl-body">
-              <p class="tl-year">2025</p>
-              <h3>Started BS Information Technology</h3>
+        <li class="tl" data-reveal>
+          <p class="tl-year"><span class="cn" aria-hidden="true">二〇二五</span><span>2025</span></p>
+          <span class="tl-knot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <img src="images/dnsc.jpg" alt="Davao del Norte State College building" loading="lazy">
+            <div>
+              <h4>Started BS Information Technology</h4>
               <p class="tl-place">Davao del Norte State College</p>
               <p class="muted small">Focused on web development, databases and system design.</p>
             </div>
           </div>
         </li>
 
-        <li class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <figure class="tl-photo">
-              <img src="images/project2.png" alt="Clinic Management System login screen" loading="lazy">
-            </figure>
-            <div class="tl-body">
-              <p class="tl-year">2026</p>
-              <h3>First projects on GitHub</h3>
+        <li class="tl" data-reveal>
+          <p class="tl-year"><span class="cn" aria-hidden="true">二〇二六</span><span>2026</span></p>
+          <span class="tl-knot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <img src="images/project2.png" alt="Clinic Management System login screen" loading="lazy">
+            <div>
+              <h4>First projects on GitHub</h4>
               <p class="tl-place">Clinic Management System &amp; Food Restaurant Website</p>
               <p class="muted small">Put my first Java desktop app and my first website online.</p>
             </div>
           </div>
         </li>
 
-        <li class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <figure class="tl-photo">
-              <img src="images/tugon.png" alt="Tugon System landing page" loading="lazy">
-            </figure>
-            <div class="tl-body">
-              <p class="tl-year">2026</p>
-              <h3>Building Tugon</h3>
+        <li class="tl" data-reveal>
+          <p class="tl-year"><span class="cn" aria-hidden="true">二〇二六</span><span>2026</span></p>
+          <span class="tl-knot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <img src="images/tugon.png" alt="Tugon System landing page" loading="lazy">
+            <div>
+              <h4>Building Tugon</h4>
               <p class="tl-place">Barangay Alejal, Carmen</p>
               <p class="muted small">My biggest build yet: a full web system for a real barangay, made with Laravel and MySQL.</p>
             </div>
           </div>
         </li>
 
-        <li class="tl-item tl-item--now" data-reveal>
-          <span class="tl-dot tl-dot--live" aria-hidden="true"></span>
-          <div class="tl-card">
-            <div class="tl-body">
-              <p class="tl-year">Now</p>
-              <h3>Still learning</h3>
+        <li class="tl tl--now" data-reveal>
+          <p class="tl-year"><span class="cn" aria-hidden="true">今</span><span>Now</span></p>
+          <span class="tl-knot tl-knot--live" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div>
+              <h4>Still learning</h4>
               <p class="muted small">Getting better at Laravel, databases and design, one project at a time.</p>
             </div>
           </div>
         </li>
       </ol>
+    </section>
 
-    </div>
-  </section>
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+      <h2 class="title" data-reveal>
+        <span class="title-cn">技艺</span>
+        <span class="title-en">Skills</span>
+      </h2>
+      <p class="muted center" data-reveal>Languages &amp; tools, written on bamboo slips. Tap one.</p>
 
-  <!-- SKILLS / PROCESS / QUOTE -->
-  <section id="skills" class="section section--band">
-    <div class="wrap band">
+      <ul class="bamboo" data-reveal>
+        <li><button type="button" style="--i:0">HTML5</button></li>
+        <li><button type="button" style="--i:1">CSS3</button></li>
+        <li><button type="button" style="--i:2">JavaScript</button></li>
+        <li><button type="button" style="--i:3">Bootstrap</button></li>
+        <li><button type="button" style="--i:4">PHP</button></li>
+        <li><button type="button" style="--i:5">Laravel</button></li>
+        <li><button type="button" style="--i:6">Java</button></li>
+        <li><button type="button" style="--i:7">MySQL</button></li>
+      </ul>
+      <p class="muted small center" data-reveal>Also: adaptability, critical thinking, team collaboration.</p>
+    </section>
 
-      <div class="band-col" data-reveal>
-        <h2>Skills</h2>
+    <!-- ===== PROCESS ===== -->
+    <section id="process" class="section">
+      <h2 class="title" data-reveal>
+        <span class="title-cn">流程</span>
+        <span class="title-en">How I work</span>
+      </h2>
 
-        <h3 class="label">Languages &amp; tools</h3>
-        <ul class="chips">
-          <li>HTML5</li>
-          <li>CSS3</li>
-          <li>JavaScript</li>
-          <li>Bootstrap</li>
-          <li>PHP</li>
-          <li>Laravel</li>
-          <li>Java</li>
-          <li>MySQL</li>
-        </ul>
-        <p class="muted small soft">Also: adaptability, critical thinking, team collaboration.</p>
-      </div>
+      <div class="process">
+        <button type="button" class="fan" aria-label="Open or close the fan" aria-pressed="false">
+          <svg viewBox="0 0 220 130" aria-hidden="true">
+            <g class="fan-segs"></g>
+            <circle cx="110" cy="120" r="6" fill="#5a2e1a"/>
+            <circle cx="110" cy="120" r="2.5" fill="#e6c27a"/>
+          </svg>
+        </button>
 
-      <div class="band-col" id="process" data-reveal style="--d:80ms">
-        <p class="eyebrow">(03) Process</p>
-        <h2>How I work</h2>
         <ol class="steps">
-          <li class="steps-track" aria-hidden="true"><span class="steps-fill"></span></li>
-          <li class="step">
-            <span class="step-num">01</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
-            <div>
-              <p class="step-title">Understand</p>
-              <p class="muted small">Talk to the people who will use it and learn what they really need.</p>
-            </div>
+          <li class="steps-brush" aria-hidden="true"><span></span></li>
+          <li class="step" data-reveal style="--d:0ms">
+            <span class="step-seal" aria-hidden="true">壹</span>
+            <p class="step-title">Understand</p>
+            <p class="muted small">Talk to the people who will use it and learn what they really need.</p>
           </li>
-          <li class="step">
-            <span class="step-num">02</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
-            <div>
-              <p class="step-title">Plan</p>
-              <p class="muted small">Map out the database tables and the screens before writing code.</p>
-            </div>
+          <li class="step" data-reveal style="--d:80ms">
+            <span class="step-seal" aria-hidden="true">贰</span>
+            <p class="step-title">Plan</p>
+            <p class="muted small">Map out the database tables and the screens before writing code.</p>
           </li>
-          <li class="step">
-            <span class="step-num">03</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg></span>
-            <div>
-              <p class="step-title">Design</p>
-              <p class="muted small">Simple layouts that still work on a budget phone.</p>
-            </div>
+          <li class="step" data-reveal style="--d:160ms">
+            <span class="step-seal" aria-hidden="true">叁</span>
+            <p class="step-title">Design</p>
+            <p class="muted small">Simple layouts that still work on a budget phone.</p>
           </li>
-          <li class="step">
-            <span class="step-num">04</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span>
-            <div>
-              <p class="step-title">Build</p>
-              <p class="muted small">Code one feature at a time and keep it working.</p>
-            </div>
+          <li class="step" data-reveal style="--d:240ms">
+            <span class="step-seal" aria-hidden="true">肆</span>
+            <p class="step-title">Build</p>
+            <p class="muted small">Code one feature at a time and keep it working.</p>
           </li>
-          <li class="step">
-            <span class="step-num">05</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg></span>
-            <div>
-              <p class="step-title">Test &amp; deliver</p>
-              <p class="muted small">Try it, fix what breaks, then hand it over.</p>
-            </div>
+          <li class="step" data-reveal style="--d:320ms">
+            <span class="step-seal" aria-hidden="true">伍</span>
+            <p class="step-title">Test &amp; deliver</p>
+            <p class="muted small">Try it, fix what breaks, then hand it over.</p>
           </li>
         </ol>
       </div>
 
-      <figure class="quote" data-reveal style="--d:160ms">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <blockquote>
-          Growth comes from being consistent, staying open to learning, and not being afraid to make mistakes.
-        </blockquote>
-        <figcaption>— Kent</figcaption>
+      <figure class="quote" data-reveal>
+        <p class="quote-calli" aria-hidden="true">学无止境</p>
+        <div>
+          <blockquote>
+            Growth comes from being consistent, staying open to learning, and not being afraid to make mistakes.
+          </blockquote>
+          <figcaption>— Kent · <span class="muted">“Learning has no end”</span></figcaption>
+        </div>
       </figure>
+    </section>
 
-    </div>
-  </section>
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section">
+      <h2 class="title" data-reveal>
+        <span class="title-cn">联系</span>
+        <span class="title-en">Let's work together</span>
+      </h2>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="wrap contact">
-      <div data-reveal>
-        <p class="eyebrow">(04) Contact</p>
-        <h2 class="contact-title">Let's work<br>together</h2>
-        <p class="muted contact-text">
-          Have a project, a system idea or a question about my work? Send me a message.
-        </p>
-        <a href="mailto:aguilar.kentandre@dnsc.edu.ph" class="btn" data-magnetic>
-          <span>Send a message</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+      <div class="contact">
+        <div data-reveal>
+          <p class="contact-text">
+            Have a project, a system idea or a question about my work? Send me a message.
+          </p>
+          <a href="mailto:aguilar.kentandre@dnsc.edu.ph" class="stamp-btn">
+            <span class="stamp-btn-cn" aria-hidden="true">寄信</span>
+            <span>Send a message</span>
+          </a>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <a href="mailto:aguilar.kentandre@dnsc.edu.ph">aguilar.kentandre@dnsc.edu.ph</a>
+              <button type="button" class="copy-btn" data-copy="aguilar.kentandre@dnsc.edu.ph" aria-label="Copy email address">Copy</button>
+            </li>
+            <li>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>
+              <a href="https://github.com/kent-andre" target="_blank" rel="noopener">github.com/kent-andre</a>
+            </li>
+            <li>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+              <span>Davao del Norte, Philippines</span>
+              <span class="muted small" data-clock></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pond" data-reveal aria-label="Koi pond: move or tap to feed the koi" role="img">
+          <span class="pad" style="--x:14%;--y:22%;--s:54px"></span>
+          <span class="pad" style="--x:72%;--y:70%;--s:70px"></span>
+          <span class="pad pad--flower" style="--x:80%;--y:16%;--s:44px"></span>
+          <svg class="koi" viewBox="-30 -12 64 24"><use href="#koi"/></svg>
+          <svg class="koi" viewBox="-30 -12 64 24"><use href="#koi"/></svg>
+          <svg class="koi koi--gold" viewBox="-30 -12 64 24"><use href="#koi"/></svg>
+          <p class="pond-hint" aria-hidden="true">Tap the water to feed the koi</p>
+        </div>
       </div>
+    </section>
 
-      <ul class="contact-list" data-reveal style="--d:80ms">
-        <li>
-          <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-          <a href="mailto:aguilar.kentandre@dnsc.edu.ph">aguilar.kentandre@dnsc.edu.ph</a>
-          <button type="button" class="copy-btn" data-copy="aguilar.kentandre@dnsc.edu.ph" aria-label="Copy email address">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
-            <span>Copy</span>
-          </button>
-        </li>
-        <li>
-          <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>
-          <a href="https://github.com/kent-andre" target="_blank" rel="noopener">github.com/kent-andre</a>
-        </li>
-        <li>
-          <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
-          <span>Davao del Norte, Philippines</span>
-          <span class="local-time muted small" data-clock></span>
-        </li>
-      </ul>
-    </div>
-  </section>
+    <footer class="footer">
+      <p class="fin" aria-hidden="true">完</p>
+      <svg class="footer-seal" viewBox="0 0 80 80" aria-hidden="true"><use href="#seal"/></svg>
+      <p>© 2026 Kent Andre Aguilar · Designed &amp; built by me</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </main>
 
-</main>
+  <div class="roller roller--bottom" aria-hidden="true"></div>
+</div>
 
-<footer class="footer">
-  <a href="#top" class="footer-name" aria-label="Back to top">
-    <span class="footer-name-outline" aria-hidden="true">Kent Andre</span>
-    <span class="footer-name-fill" aria-hidden="true">Kent Andre</span>
-  </a>
-  <div class="wrap footer-inner">
-    <span>© 2026 Kent Andre Aguilar</span>
-    <span>Designed &amp; built by me</span>
-    <a href="#top">Back to top ↑</a>
-  </div>
-</footer>
-
-<!-- CASE STUDY PANEL -->
+<!-- ============ Case study (a letter) ============ -->
 <dialog class="case" aria-labelledby="case-title">
   <div class="case-inner">
     <button type="button" class="case-close" aria-label="Close">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <div class="case-body"></div>
+    <svg class="case-seal" viewBox="0 0 80 80" aria-hidden="true"><use href="#seal"/></svg>
   </div>
 </dialog>
 
@@ -472,12 +586,12 @@
     A web system for Barangay Alejal in Carmen, Davao del Norte. It moves the barangay's everyday
     work online, from residents reporting a problem to officials printing a summons.
   </p>
-  <dl class="case-facts">
+  <dl class="ledger">
     <div><dt>Type</dt><dd>Web system</dd></div>
     <div><dt>Role</dt><dd>Design &amp; full-stack development</dd></div>
     <div><dt>Stack</dt><dd>Laravel, PHP, MySQL, JavaScript</dd></div>
   </dl>
-  <h3 class="label">What it does</h3>
+  <h3>What it does</h3>
   <ul class="case-list">
     <li>Residents register, verify with an ID photo and log in to their own portal</li>
     <li>Report concerns with photos and check their status anytime</li>
@@ -496,12 +610,12 @@
   <p class="case-lead">
     A desktop app that helps clinic staff keep patient records in one place instead of on paper.
   </p>
-  <dl class="case-facts">
+  <dl class="ledger">
     <div><dt>Type</dt><dd>Desktop application</dd></div>
     <div><dt>Role</dt><dd>Development</dd></div>
     <div><dt>Stack</dt><dd>Java (Swing), MySQL</dd></div>
   </dl>
-  <h3 class="label">What it does</h3>
+  <h3>What it does</h3>
   <ul class="case-list">
     <li>Staff login</li>
     <li>Dashboard for the clinic's main tasks</li>
@@ -517,12 +631,12 @@
   <p class="case-lead">
     A website for Payag ni Parekoy Food Hauz, a local restaurant: "One stop chibugan!"
   </p>
-  <dl class="case-facts">
+  <dl class="ledger">
     <div><dt>Type</dt><dd>Website</dd></div>
     <div><dt>Role</dt><dd>Design &amp; front-end</dd></div>
     <div><dt>Stack</dt><dd>HTML, CSS</dd></div>
   </dl>
-  <h3 class="label">What it has</h3>
+  <h3>What it has</h3>
   <ul class="case-list">
     <li>Home page with the restaurant's look and an order button</li>
     <li>Menu, promo, about and contact sections</li>
